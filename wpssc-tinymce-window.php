@@ -94,16 +94,11 @@ $hook_suffix = 'salt-shortcodes_tinymce-window';
 	$shortcode_config = json_encode($shortcode_config);
 	?>
 	<script type="text/javascript">
-	    var ajaxurl = '<?php echo admin_url('admin-ajax.php'); ?>';
+	    var ajaxurl = '<?php echo esc_url(admin_url('admin-ajax.php')); ?>';
 	    document.addEventListener('DOMContentLoaded', function() {
 		var params = tinymce.activeEditor.windowManager.getParams();
-		var shortcode_data = [];
-		if (params && params.data) {
-		    var data = params.data;
-		    if (Object.keys(data).length > 0) {
-		        console.log('Data alındı:', data);
-		        wpsscDataToForm(data);
-		    }
+		if (params && params.data && Object.keys(params.data).length > 0) {
+		    wpsscDataToForm(params.data);
 		}
 	});
 	</script>
@@ -132,9 +127,9 @@ $hook_suffix = 'salt-shortcodes_tinymce-window';
 		    }
 		?>
 	
-		<div class="mceActionPanel">
+		<div class="mceActionPanel" style="padding:20px 0; text-align:center; border-top:1px solid #eee; margin-top:20px;">
 			<input type="hidden" name="shortcode_config" value="<?php echo esc_attr($shortcode_config);?>"/>
-			<input type="button" id="insert--" class="btn btn-primary" name="insert" value="<?php esc_html_e( 'Insert into Post', 'salt-shortcodes' ); ?>" onclick="wpsscInsertShortcode();" />
+			<input type="button" id="insert--" class="btn btn-primary btn-lg" name="insert" value="<?php esc_html_e( 'Insert into Post', 'salt-shortcodes' ); ?>" onclick="wpsscInsertShortcode();" style="min-width:200px;" />
 		</div>
 
 	</form>

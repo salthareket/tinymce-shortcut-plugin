@@ -1,10 +1,11 @@
 <?php
 
 /*
-Plugin Name: TinyMCE Shorcode Creator for Visual Editor
+Plugin Name: TinyMCE Shortcode Creator for Visual Editor
 Description: shortcode, tinymce
-Version: 1.0.1
-Author: Tolga Koçak
+Version: 1.0.2
+Author: Salt Hareket
+Text Domain: salt-shortcodes
 */
 
 if( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
@@ -78,22 +79,13 @@ function wpssc_tinymce_enqueue_scripts( $hook_suffix ) {
 }
 add_action( 'admin_enqueue_scripts', 'wpssc_tinymce_enqueue_scripts' );
 
-/**
- * Call TinyMCE window content via admin-ajax
- * @since 1.4
- */
-function wpssc_ajax_tinymce() {
-	include_once( 'wpssc-tinymce-window.php' );
-	die();
-}
-//add_action( 'wp_ajax_wp_user_avatar_tinymce', 'wpssc_ajax_tinymce' );
-
-
 function wp_salt_shortcodes_tinymce_callback() {
+    if (!current_user_can('edit_posts')) {
+        wp_die('Unauthorized');
+    }
     include_once( 'wpssc-tinymce-window.php' );
 	die();
 }
 
 // AJAX işlemini tanımla
 add_action('wp_ajax_wp_salt_shortcodes_tinymce', 'wp_salt_shortcodes_tinymce_callback');
-add_action('wp_ajax_nopriv_wp_salt_shortcodes_tinymce', 'wp_salt_shortcodes_tinymce_callback');
